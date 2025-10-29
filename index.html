@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Lab Chatbot</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 50px;
+    }
+    #chatbox {
+      width: 400px;
+      height: 300px;
+      border: 1px solid black;
+      margin: 0 auto;
+      padding: 10px;
+      overflow: auto;
+      text-align: left;
+    }
+    input, button {
+      margin-top: 10px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Chatbot</h2>
+
+  <div id="chatbox"></div>
+
+  <input type="text" id="userInput" placeholder="Type your question...">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    function sendMessage() {
+      let input = document.getElementById("userInput").value.trim();
+      if (!input) return;
+      addMessage("You: " + input);
+      document.getElementById("userInput").value = "";
+      let response = getBotResponse(input.toLowerCase());
+      addMessage("Bot: " + response);
+    }
+
+    function addMessage(text) {
+      let chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += text + "<br><br>";
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      if (input.includes("hello")) return "Hi! How can I help you?";
+      else if (input.includes("your name")) return "I am LabBot, your virtual assistant.";
+      else if (input.includes("how are you")) return "I'm fine, thank you!";
+      else if (input.includes("what can you do")) return "I can answer your questions.";
+      else if (input.includes("bye")) return "Goodbye! Have a great day!";
+      else return "Sorry, I don't understand that.";
+    }
+  </script>
+</body>
+</html>
